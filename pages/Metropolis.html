@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metropolis Hero</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background-color: #F0F2F5; /* Light gray background */
+        }
+        .navbar {
+            backdrop-filter: blur(8px);
+            background-color: rgba(255, 255, 255, 0.6);
+        }
+        .logo-text {
+            color: #1A202C; /* Dark gray */
+        }
+        .nav-link {
+            color: #4A5568; /* Gray */
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #2D3748; /* Darker gray on hover */
+        }
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        canvas {
+            display: block;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-[#F0F2F5] text-[#1A202C]">
+
+    <header class="navbar fixed top-0 w-full z-50 p-6 shadow-sm">
+        <nav class="flex justify-between items-center max-w-7xl mx-auto">
+            <a href="#" class="logo-text text-3xl font-bold">AstraAlive</a>
+            <ul class="flex space-x-8 text-lg font-medium">
+                <li><a href="#" class="nav-link">Home</a></li>
+                <li><a href="#" class="nav-link">Services</a></li>
+                <li><a href="#" class="nav-link">About</a></li>
+                <li><a href="#" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <div id="canvas-container">
+            </div>
+        <div class="hero-content text-center p-8 bg-white/70 backdrop-blur-md rounded-xl shadow-lg">
+            <h1 class="text-6xl font-extrabold mb-4">The Digital Metropolis</h1>
+            <p class="text-xl max-w-2xl mx-auto text-[#4A5568]">
+                Witness a vibrant, ever-changing network of connections.
+            </p>
+        </div>
+    </main>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <script>
+        let nodes = [];
+        const numNodes = 100;
+        let palette;
+
+        function setup() {
+            let canvas = createCanvas(windowWidth, windowHeight);
+            canvas.parent('canvas-container');
+            
+            // A modern, primary-based color palette
+            palette = [
+                color(230, 90, 90),   // Reddish
+                color(230, 230, 90),  // Yellowish
+                color(90, 90, 230),   // Bluish
+                color(255, 255, 255)  // White
+            ];
+            
+            // Initialize the nodes with random positions and colors
+            for (let i = 0; i < numNodes; i++) {
+                nodes.push(new Node(random(width), random(height), random(palette)));
+            }
+        }
+
+        function draw() {
+            // Draw a semi-transparent background to create the fade/translucency effect
+            background(240, 242, 245, 50);
+
+            // Connect nearby nodes
+            for (let i = 0; i < nodes.length; i++) {
+                nodes[i].update();
+                nodes[i].display();
+                for (let j = i + 1; j < nodes.length; j++) {
+                    let d = dist(nodes[i].x, nodes[i].y, nodes[j].x, nodes[j].y);
+                    if (d < 150) {
+                        // Blend colors for connecting lines
+                        let interColor = lerpColor(nodes[i].c, nodes[j].c, 0.5);
+                        stroke(interColor, 80);
+                        strokeWeight(0.5);
+                        line(nodes[i].x, nodes[i].y, nodes[j].x, nodes[j].y);
+                    }
+                }
+            }
+        }
+
+        class Node {
+            constructor(x, y, c) {
+                this.x = x;
+                this.y = y;
+                this.c = c;
+                this.vx = random(-1, 1);
+                this.vy = random(-1, 1);
+                this.size = random(4, 12);
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Bounce off walls
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+
+            display() {
+                noStroke();
+                fill(this.c, 150);
+                ellipse(this.x, this.y, this.size, this.size);
+            }
+        }
+
+        function windowResized() {
+            resizeCanvas(windowWidth, windowHeight);
+        }
+    </script>
+</body>
+</html>

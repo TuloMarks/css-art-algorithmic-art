@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paint Drop Hero</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background-color: #F0F2F5;
+        }
+        .navbar {
+            backdrop-filter: blur(8px);
+            background-color: rgba(255, 255, 255, 0.6);
+        }
+        .logo-text {
+            color: #1A202C;
+        }
+        .nav-link {
+            color: #4A5568;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #2D3748;
+        }
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0; /* Ensures the canvas is in the background */
+        }
+        #paintCanvas {
+            display: block;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10; /* Ensures the content is on top of the canvas */
+        }
+    </style>
+</head>
+<body class="bg-[#F0F2F5] text-[#1A202C]">
+
+    <header class="navbar fixed top-0 w-full z-50 p-6 shadow-sm">
+        <nav class="flex justify-between items-center max-w-7xl mx-auto">
+            <a href="#" class="logo-text text-3xl font-bold">AstraAlive</a>
+            <ul class="flex space-x-8 text-lg font-medium">
+                <li><a href="#" class="nav-link">Home</a></li>
+                <li><a href="#" class="nav-link">Services</a></li>
+                <li><a href="#" class="nav-link">About</a></li>
+                <li><a href="#" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <div id="canvas-container">
+            </div>
+        <div class="hero-content text-center p-8 bg-white/70 backdrop-blur-md rounded-xl shadow-lg">
+            <h1 class="text-6xl font-extrabold mb-4">Embrace Creativity</h1>
+            <p class="text-xl max-w-2xl mx-auto text-[#4A5568]">
+                Discover a new way to visualize your ideas with our unique, algorithmically generated art.
+            </p>
+        </div>
+    </main>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <script>
+        let drops = [];
+        let palette;
+
+        function setup() {
+            let canvas = createCanvas(windowWidth, windowHeight);
+            canvas.id('paintCanvas');
+            canvas.parent('canvas-container'); // Explicitly place the canvas in its container
+            noStroke();
+            
+            // 2025 trendy colors: a muted, earthy palette
+            palette = [
+                color('#E6B0AA'), // Muted Pink
+                color('#D4AC0D'), // Golden Yellow
+                color('#5DADE2'), // Sky Blue
+                color('#58D68D'), // Mint Green
+                color('#A569BD')  // Lavender
+            ];
+        }
+
+        function draw() {
+            background('#F0F2F5');
+
+            // Add new drops randomly
+            if (random(1) < 0.2) {
+                let x = random(width);
+                let y = random(height);
+                let size = random(20, 100);
+                let c = random(palette);
+                let speed = random(0.5, 2);
+                drops.push(new PaintDrop(x, y, size, c, speed));
+            }
+
+            // Update and display drops
+            for (let i = drops.length - 1; i >= 0; i--) {
+                drops[i].update();
+                drops[i].display();
+                if (drops[i].isFinished()) {
+                    drops.splice(i, 1);
+                }
+            }
+        }
+
+        class PaintDrop {
+            constructor(x, y, size, c, speed) {
+                this.x = x;
+                this.y = y;
+                this.targetSize = size;
+                this.currentSize = 0;
+                this.color = c;
+                this.speed = speed;
+                this.alpha = 255;
+            }
+
+            update() {
+                // Randomly grow the drop
+                if (this.currentSize < this.targetSize) {
+                    this.currentSize += this.speed * random(0.8, 1.2);
+                } else {
+                    // Fade out the drop when it reaches full size
+                    this.alpha -= 2;
+                }
+            }
+
+            display() {
+                this.color.setAlpha(this.alpha);
+                fill(this.color);
+                ellipse(this.x, this.y, this.currentSize, this.currentSize);
+            }
+
+            isFinished() {
+                return this.alpha <= 0;
+            }
+        }
+
+        function windowResized() {
+            resizeCanvas(windowWidth, windowHeight);
+        }
+    </script>
+</body>
+</html>

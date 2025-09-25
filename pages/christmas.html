@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas!</title>
+    <style>
+        body {
+            background-color: #0d0d0d;
+            overflow: hidden;
+            height: 100vh;
+            margin: 0;
+            position: relative;
+        }
+
+        /* Header and Navigation Bar */
+        .header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: #1a1a1a;
+            position: absolute;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffeb3b;
+            text-decoration: none;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+        
+        /* Festive Title */
+        .festive-title {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #ff4d4d;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            animation: bounceIn 1s ease-in-out;
+            white-space: nowrap; /* Prevents wrapping on small screens */
+        }
+        @keyframes bounceIn {
+            0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* Countdown Timer */
+        #countdown-container {
+            position: absolute;
+            top: 40%; /* Adjusted from 40% to be below the title */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 10px 20px;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        .countdown-label {
+            display: block;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #b3b3b3;
+            margin-top: 5px;
+        }
+
+        /* Christmas Tree and Presents */
+        .tree-container {
+            position: absolute;
+            bottom: 0; /* Changed from 50px to 0 for a ground-level look */
+            width: 250px;
+            height: 350px;
+            z-index: 10;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .tree-base {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 80px;
+            background-color: #654321;
+        }
+        .tree-top {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 125px solid transparent;
+            border-right: 125px solid transparent;
+            border-bottom: 250px solid #2e7d32;
+        }
+        .tree-middle {
+            position: absolute;
+            bottom: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-bottom: 200px solid #388e3c;
+        }
+        .tree-bottom {
+            position: absolute;
+            bottom: 220px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 75px solid transparent;
+            border-right: 75px solid transparent;
+            border-bottom: 150px solid #43a047;
+        }
+        .star {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-right: 40px solid transparent;
+            border-left: 40px solid transparent;
+            border-bottom: 25px solid #ffeb3b;
+            z-index: 20;
+        }
+        .star::after {
+            content: '';
+            position: absolute;
+            top: -25px;
+            left: -40px;
+            width: 0;
+            height: 0;
+            border-right: 40px solid transparent;
+            border-left: 40px solid transparent;
+            border-bottom: 25px solid #ffeb3b;
+            transform: rotate(72deg);
+        }
+        .present {
+            position: absolute;
+            bottom: -15px;
+            width: 50px;
+            height: 50px;
+            z-index: 5;
+        }
+        .present-red {
+            background-color: #ff4d4d;
+            left: 20px;
+        }
+        .present-red::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 10px;
+            height: 100%;
+            background-color: #ffeb3b;
+            transform: translateX(-50%);
+        }
+        .present-red::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background-color: #ffeb3b;
+            transform: translateY(-50%);
+        }
+        .present-green {
+            background-color: #4CAF50;
+            right: 20px;
+        }
+        .present-green::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 10px;
+            height: 100%;
+            background-color: #ffeb3b;
+            transform: translateX(-50%);
+        }
+        .present-green::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background-color: #ffeb3b;
+            transform: translateY(-50%);
+        }
+        
+        /* Snowfall Animation */
+        .snow {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: snowfall 10s linear infinite;
+        }
+        @keyframes snowfall {
+            0% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+            100% { transform: translateY(100vh) scale(1.5); opacity: 1; }
+        }
+        .snow:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; }
+        .snow:nth-child(2) { left: 20%; animation-duration: 12s; animation-delay: 2s; }
+        .snow:nth-child(3) { left: 30%; animation-duration: 9s; animation-delay: 4s; }
+        .snow:nth-child(4) { left: 40%; animation-duration: 11s; animation-delay: 1s; }
+        .snow:nth-child(5) { left: 50%; animation-duration: 10s; animation-delay: 3s; }
+        .snow:nth-child(6) { left: 60%; animation-duration: 7s; animation-delay: 5s; }
+        .snow:nth-child(7) { left: 70%; animation-duration: 13s; animation-delay: 6s; }
+        .snow:nth-child(8) { left: 80%; animation-duration: 9s; animation-delay: 7s; }
+        .snow:nth-child(9) { left: 90%; animation-duration: 10s; animation-delay: 8s; }
+        .snow:nth-child(10) { left: 5%; animation-duration: 15s; animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="#" class="logo">🎄 Christmas</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <h1 class="festive-title">Merry Christmas!</h1>
+    
+    <div id="countdown-container">
+        <span id="countdown"></span>
+    </div>
+
+    <div class="tree-container">
+        <div class="present present-red"></div>
+        <div class="present present-green"></div>
+        <div class="tree-base"></div>
+        <div class="tree-top"></div>
+        <div class="tree-middle"></div>
+        <div class="tree-bottom"></div>
+        <div class="star"></div>
+    </div>
+
+    <div class="snow"></div>
+    <div class="snow"></div>
+    <div class="snow"></div>
+    <div class="snow"></div>
+    <div class="snow"></div>
+    <div class="snow"></div>
+    <div class="snow"></div>
+    <div class="snow"></div>
+    <div class="snow"></div>
+    <div class="snow"></div>
+
+    <script>
+        const countdownEl = document.getElementById('countdown');
+        const christmasDate = new Date(new Date().getFullYear(), 11, 25);
+
+        function updateCountdown() {
+            const now = new Date();
+            let distance = christmasDate - now;
+
+            if (distance < 0) {
+                christmasDate.setFullYear(christmasDate.getFullYear() + 1);
+                distance = christmasDate - now;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownEl.innerHTML = `
+                ${days}d ${hours}h ${minutes}m ${seconds}s
+                <span class="countdown-label">until Christmas!</span>
+            `;
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>

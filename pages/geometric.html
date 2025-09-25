@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometric Hero Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <style>
+        .quad-circle-1 {
+            clip-path: circle(100% at 0 0);
+        }
+        .quad-circle-2 {
+            clip-path: circle(100% at 100% 0);
+        }
+        .quad-circle-3 {
+            clip-path: circle(100% at 100% 100%);
+        }
+        .quad-circle-4 {
+            clip-path: circle(100% at 0 100%);
+        }
+        .triangle-1 {
+            clip-path: polygon(0 0, 0% 100%, 100% 0);
+        }
+        .triangle-2 {
+            clip-path: polygon(0 0, 100% 0, 100% 100%);
+        }
+        .triangle-3 {
+            clip-path: polygon(0 100%, 100% 0, 100% 100%);
+        }
+        .triangle-4 {
+            clip-path: polygon(0 0, 0 100%, 100% 100%);
+        }
+        .circle {
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="font-[Poppins]">
+
+    <nav class="bg-white shadow-md p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <div id="logo-container" class="w-10 h-10 mr-2 grid grid-cols-2 grid-rows-2 gap-0.5">
+                    <div class="quad-circle-1 bg-[#01d2fd]"></div>
+                    <div class="triangle-2 bg-[#ffc700]"></div>
+                    <div class="triangle-4 bg-[#fe9f12]"></div>
+                    <div class="circle bg-[#06d0c7]"></div>
+                </div>
+                <span class="text-2xl font-bold text-gray-800">GeoArt</span>
+            </div>
+            <ul class="flex space-x-6">
+                <li><a href="#" class="text-gray-600 hover:text-[#01d2fd] transition-colors duration-300">Home</a></li>
+                <li><a href="#" class="text-gray-600 hover:text-[#01d2fd] transition-colors duration-300">About</a></li>
+                <li><a href="#" class="text-gray-600 hover:text-[#01d2fd] transition-colors duration-300">Services</a></li>
+                <li><a href="#" class="text-gray-600 hover:text-[#01d2fd] transition-colors duration-300">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="relative overflow-hidden h-screen bg-gray-900 text-white flex items-center justify-center">
+        <div id="hero-shapes" class="absolute inset-0 z-0 opacity-20">
+            </div>
+
+        <div class="relative z-10 text-center p-6 max-w-2xl">
+            <h1 class="text-5xl md:text-6xl font-extrabold mb-4">Unleash Your Creativity</h1>
+            <p class="text-lg md:text-xl mb-8 font-light">
+                Explore the fusion of art and geometry. Our designs bring life to digital spaces with unique and dynamic patterns.
+            </p>
+            <button class="bg-[#01d2fd] hover:bg-[#ffc700] text-gray-900 font-bold py-3 px-8 rounded-full transition-colors duration-300 transform hover:scale-105">
+                Discover More
+            </button>
+        </div>
+    </header>
+
+    <script>
+        const shapes = [
+            "quad-circle-1",
+            "quad-circle-2",
+            "quad-circle-3",
+            "quad-circle-4",
+            "triangle-1",
+            "triangle-2",
+            "triangle-3",
+            "triangle-4",
+            "circle",
+        ];
+        const colors = ["#01d2fd", "#ffc700", "#fe9f12", "#06d0c7"];
+
+        const heroShapesContainer = document.getElementById("hero-shapes");
+
+        const generateHeroShapes = () => {
+            heroShapesContainer.innerHTML = '';
+            const numberOfShapes = 20;
+            for (let i = 0; i < numberOfShapes; i++) {
+                const shape = document.createElement('div');
+                const randomShape = shapes[Math.floor(Math.random() * shapes.length)];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                shape.className = `absolute w-24 h-24 sm:w-32 sm:h-32 ${randomShape}`;
+                shape.style.backgroundColor = randomColor;
+                
+                const randomX = Math.random() * 100;
+                const randomY = Math.random() * 100;
+                const randomRotation = Math.random() * 360;
+                
+                shape.style.top = `${randomY}%`;
+                shape.style.left = `${randomX}%`;
+                shape.style.transform = `rotate(${randomRotation}deg)`;
+                
+                heroShapesContainer.appendChild(shape);
+            }
+        };
+
+        window.addEventListener("load", generateHeroShapes);
+    </script>
+</body>
+</html>
